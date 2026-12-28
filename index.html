@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB NIGER - Trouve ton emploi</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🇳🇪 JOB NIGER</h1>
+        <p>Ton avenir professionnel commence ici</p>
+    </header>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#emplois">Emplois</a>
+        <a href="#stages">Stages</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+        <section id="accueil" class="hero">
+            <h2>Trouve ton emploi au Niger</h2>
+            <p>Des opportunités d'emploi et de stage partout au Niger.</p>
+
+            <input type="text" id="recherche"
+                placeholder="Quel emploi recherches-tu ?">
+
+            <button onclick="rechercherOffres()">
+                Rechercher
+            </button>
+        </section>
+
+        <section id="emplois">
+            <h2>Offres d'emploi</h2>
+            <div id="resultats">
+                <p>Les offres disponibles apparaîtront ici.</p>
+            </div>
+        </section>
+
+<section id="inscription">
+    <h2>Créer mon compte candidat</h2>
+
+    <form id="formCandidat">
+        <input type="text" placeholder="Nom et prénom" required>
+
+        <input type="tel" placeholder="Numéro de téléphone" required>
+
+        <input type="email" placeholder="Adresse e-mail">
+
+        <input type="text" placeholder="Ville" required>
+
+        <input type="text" placeholder="Domaine recherché" required>
+
+        <select required>
+            <option value="">Choisir le type</option>
+            <option>Emploi</option>
+            <option>Stage</option>
+        </select>
+
+        <button type="submit">Créer mon compte</button>
+    </form>
+
+    <p id="messageCandidat"></p>
+</section>
+
+        <section id="stages">
+            <h2>Offres de stage</h2>
+            <p>Découvre les possibilités de stage au Niger.</p>
+        </section>
+
+<section id="entreprise">
+    <h2>Espace entreprise</h2>
+
+    <p>Vous êtes une entreprise ? Publiez vos offres sur JOB NIGER.</p>
+
+    <form id="formEntreprise">
+
+        <input type="text"
+        placeholder="Nom de l'entreprise" required>
+
+        <input type="text"
+        placeholder="Nom du responsable" required>
+
+        <input type="tel"
+        placeholder="Téléphone de l'entreprise" required>
+
+        <input type="email"
+        placeholder="Adresse e-mail">
+
+        <input type="text"
+        placeholder="Ville de l'entreprise" required>
+
+        <input type="text"
+        placeholder="Titre de l'offre" required>
+
+        <select id="typeOffre" required>
+            <option value="">Type d'offre</option>
+            <option>Emploi</option>
+            <option>Stage</option>
+        </select>
+
+        <textarea
+        placeholder="Description de l'offre"
+        required></textarea>
+
+        <button type="submit">
+            Envoyer mon offre
+        </button>
+
+    </form>
+
+    <p id="messageEntreprise"></p>
+</section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>JOB NIGER : l'emploi à la portée de tous.</p>
+        </section>
+    </main>
+
+<section id="administration">
+    <h2>Espace administrateur</h2>
+
+    <p>Accès réservé à l'administrateur.</p>
+
+    <form id="formAdmin">
+        <input
+            type="password"
+            id="motDePasseAdmin"
+            placeholder="Mot de passe administrateur"
+            required
+        >
+
+        <button type="submit">
+            Se connecter
+        </button>
+    </form>
+
+    <div id="tableauAdmin" hidden>
+        <h3>Bienvenue dans JOB NIGER</h3>
+
+        <p>Gestion des offres et des entreprises.</p>
+
+        <h3>Mes revenus</h3>
+        <p>Solde : en attente de connexion des paiements</p>
+
+        <p>Mode de versement prévu : NITA</p>
+    </div>
+
+    <p id="messageAdmin"></p>
+</section>
+
+    <footer>
+        <p>© 2026 JOB NIGER - Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
