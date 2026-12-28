@@ -1,19 +1,38 @@
+
 const SUPABASE_URL = "https://fptnbjypvkflbxnvzwcm.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZwdG5ianlwdmtmbGJ4bnZ6d2NtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MDMxMjQsImV4cCI6MjExMzk3OTEyNH0.3V5PlfCDHuHNhUNEGGDPeklhv0OdFHRUSu0RmN5HFtc";
+const SUPABASE_KEY = "COLLE_ICI_TA_CLE_PUBLIQUE_ANON";
 
 async function enregistrer(table, donnees) {
-  const reponse = await fetch(SUPABASE_URL + "/rest/v1/" + table, {
-    method: "POST",
-    headers: {
-      "apikey": SUPABASE_KEY,
-      "Authorization": "Bearer " + SUPABASE_KEY,
-      "Content-Type": "application/json",
-      "Prefer": "return=minimal"
-    },
-    body: JSON.stringify(donnees)
-  });
-  return reponse.ok;
+    try {
+        const reponse = await fetch(
+            SUPABASE_URL + "/rest/v1/" + table,
+            {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + SUPABASE_KEY,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                },
+                body: JSON.stringify(donnees)
+            }
+        );
+
+        if (!reponse.ok) {
+            const erreur = await reponse.text();
+            console.error("Erreur Supabase :", erreur);
+            return false;
+        }
+
+        return true;
+
+    } catch (erreur) {
+        console.error(erreur);
+        return false;
+    }
 }
+
+// OFFRES DE DEMONSTRATION
 const offres = [
     {
         titre: "Technicien réseaux télécoms",
@@ -43,20 +62,35 @@ const offres = [
 
 function afficherOffres(liste) {
     const resultats = document.getElementById("resultats");
+    const stages = document.getElementById("resultatsStages");
 
-    if (liste.length === 0) {
-        resultats.innerHTML = "<p>Aucune offre trouvée.</p>";
-        return;
+    if (resultats) {
+        const emplois = liste.filter(o => o.type === "Emploi");
+
+        resultats.innerHTML = emplois.length
+            ? emplois.map(o => `
+                <div class="offre">
+                    <h3>${o.titre}</h3>
+                    <p>Ville : ${o.ville}</p>
+                    <p>Entreprise : ${o.entreprise}</p>
+                </div>
+            `).join("")
+            : "<p>Aucune offre d'emploi trouvée.</p>";
     }
 
-    resultats.innerHTML = liste.map(offre => `
-        <div class="offre">
-            <h3>${offre.titre}</h3>
-            <p>Type : ${offre.type}</p>
-            <p>Ville : ${offre.ville}</p>
-            <p>${offre.entreprise}</p>
-        </div>
-    `).join("");
+    if (stages) {
+        const listeStages = liste.filter(o => o.type === "Stage");
+
+        stages.innerHTML = listeStages.length
+            ? listeStages.map(o => `
+                <div class="offre">
+                    <h3>${o.titre}</h3>
+                    <p>Ville : ${o.ville}</p>
+                    <p>Entreprise : ${o.entreprise}</p>
+                </div>
+            `).join("")
+            : "<p>Aucun stage trouvé.</p>";
+    }
 }
 
 function rechercherOffres() {
@@ -64,10 +98,11 @@ function rechercherOffres() {
         .getElementById("recherche")
         .value.toLowerCase().trim();
 
-    const resultats = offres.filter(offre =>
-        offre.titre.toLowerCase().includes(recherche) ||
-        offre.type.toLowerCase().includes(recherche) ||
-        offre.ville.toLowerCase().includes(recherche)
+    const resultats = offres.filter(o =>
+        o.titre.toLowerCase().includes(recherche) ||
+        o.type.toLowerCase().includes(recherche) ||
+        o.ville.toLowerCase().includes(recherche) ||
+        o.entreprise.toLowerCase().includes(recherche)
     );
 
     afficherOffres(resultats);
@@ -75,75 +110,68 @@ function rechercherOffres() {
 
 afficherOffres(offres);
 
-document.getElementById("formAdmin").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    document.getElementById("messageAdmin").textContent =
-        "La connexion sécurisée sera activée après la création du serveur.";
-
-});
-
-// Formulaire candidat
+// INSCRIPTION CANDIDAT
 const formCandidat = document.getElementById("formCandidat");
 
 if (formCandidat) {
-    formCandidat.addEventListener("submit", function(e) {
+    formCandidat.addEventListener("submit", async function(e) {
         e.preventDefault();
 
+        const champs = this.querySelectorAll("input, select");
+
+        const ok = await enregistrer("candidats", {
+            nom: champs[0].value,
+            telephone: champs[1].value,
+            email: champs[2].value,
+            ville: champs[3].value,
+            domaine: champs[4].value,
+            type_recherche: champs[5].value
+        });
+
         document.getElementById("messageCandidat").textContent =
-            "Votre formulaire est prêt. L'enregistrement en ligne sera bientôt activé.";
+            ok ? "Inscription enregistrée !" :
+            "Erreur d'enregistrement. Vérifie Supabase.";
+
+        if (ok) this.reset();
     });
 }
 
-// Formulaire entreprise
+// PUBLICATION ENTREPRISE
 const formEntreprise = document.getElementById("formEntreprise");
 
 if (formEntreprise) {
-    formEntreprise.addEventListener("submit", function(e) {
+    formEntreprise.addEventListener("submit", async function(e) {
         e.preventDefault();
 
+        const champs = this.querySelectorAll("input, select, textarea");
+
+        const ok = await enregistrer("offres", {
+            entreprise: champs[0].value,
+            responsable: champs[1].value,
+            telephone: champs[2].value,
+            email: champs[3].value,
+            ville: champs[4].value,
+            titre: champs[5].value,
+            type: champs[6].value,
+            description: champs[7].value
+        });
+
         document.getElementById("messageEntreprise").textContent =
-            "Votre offre est prête. La publication sera activée après connexion au serveur.";
+            ok ? "Demande d'offre enregistrée !" :
+            "Erreur. Vérifie les colonnes et les autorisations Supabase.";
+
+        if (ok) this.reset();
     });
 }
-document.getElementById("formCandidat").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  const champs = this.querySelectorAll("input, select");
-  const ok = await enregistrer("candidats", {
-    nom: champs[0].value,
-    telephone: champs[1].value,
-    email: champs[2].value,
-    ville: champs[3].value,
-    domaine: champs[4].value,
-    type_recherche: champs[5].value
-  });
-  document.getElementById("messageCandidat").textContent = ok ? "Compte créé avec succès !" : "Erreur, réessaie.";
-  if (ok) this.reset();
-});
-const NUMERO_NITA = "98334579";
 
-const TARIFS = {
-  publication: 2000,
-  vedette: 3000
-};
+// ESPACE ADMINISTRATEUR
+const formAdmin = document.getElementById("formAdmin");
 
-async function demanderPaiement(type, entreprise, telephone) {
-  if (!TARIFS[type]) {
-    alert("Type de paiement invalide.");
-    return;
-  }
-  if (!entreprise || !telephone) {
-    alert("Veuillez remplir les informations.");
-    return;
-  }
-  const ok = await enregistrer("paiements", {
-    entreprise: entreprise,
-    telephone: telephone,
-    type: type,
-    montant: TARIFS[type],
-    destinataire: NUMERO_NITA,
-    statut: "en_attente"
-  });
-  alert(ok ? "Demande enregistrée ! Montant : " + TARIFS[type] + " FCFA. Payez par NITA au " + NUMERO_NITA : "Erreur, réessaie.");
-  return ok;
+if (formAdmin) {
+    formAdmin.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        document.getElementById("messageAdmin").textContent =
+            "La connexion administrateur doit être configurée avec Supabase Auth.";
+    });
 }
