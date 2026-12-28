@@ -115,7 +115,27 @@
 
     <p id="messageEntreprise"></p>
 </section>
+<h2>Paiement - 1000 FCFA</h2>
+<p>Pour valider ton inscription, paie 1000 FCFA par Nita, Amana, Airtel Money ou Moov Money, puis remplis ce formulaire.</p>
 
+<form id="form-paiement">
+  <input type="text" id="paiement-nom" placeholder="Nom et prénom" required>
+  <input type="tel" id="paiement-telephone" placeholder="Numéro de téléphone" required>
+
+  <select id="paiement-moyen" required>
+    <option value="">Choisir le moyen de paiement</option>
+    <option value="Nita">Nita</option>
+    <option value="Amana">Amana</option>
+    <option value="Airtel Money">Airtel Money</option>
+    <option value="Moov Money">Moov Money</option>
+  </select>
+
+  <input type="text" id="paiement-transaction" placeholder="Numéro de transaction" required>
+
+  <button type="submit">Valider mon paiement de 1000 FCFA</button>
+</form>
+
+<p id="paiement-message"></p>
         <section id="contact">
             <h2>Contact</h2>
             <p>JOB NIGER : l'emploi à la portée de tous.</p>
