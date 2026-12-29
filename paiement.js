@@ -5,7 +5,7 @@ const TARIFS = {
   vedette: 3000
 };
 
-async function demanderPaiement(type, entreprise, telephone) {
+async function demanderpaiement(type, entreprise, telephone) {
   if (!TARIFS[type]) {
     alert("Type de paiement invalide.");
     return;
